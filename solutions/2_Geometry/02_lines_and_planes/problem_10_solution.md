@@ -6,21 +6,16 @@ Find the orthogonal projection of $P = (2, 1, 3)$ onto the plane $x + y + z = 3$
 
 ## Solution
 
-### Unified Geometric Construction: Combining Normal, Intersection, and Distance
+### Core Geometric Idea: Linking Normal, Intersection, and Distance
 
-Finding the orthogonal projection $P_{\text{proj}}$ and reflection $P_{\text{refl}}$ of an external point $P$ across a plane $\Pi$ links three foundational tools into a single geometric chain:
-
-1. **Normal Direction (The Perpendicular Path):** The shortest path from $P$ to $\Pi$ travels directly along a line $L$ passing through $P$ in the direction of the plane's normal vector $\mathbf{n}$.
-2. **Intersection (The Projection Point $P_{\text{proj}}$):** The orthogonal projection $P_{\text{proj}}$ is precisely the unique intersection point where this normal line $L$ pierces the plane $\Pi$ at parameter $t = t^*$.
-3. **Signed Distance Step (The Reflection Point $P_{\text{refl}}$):** Moving from $P$ to $P_{\text{proj}}$ covers the signed perpendicular displacement $t^*\mathbf{n}$ (of length $d = |t^*|\|\mathbf{n}\|$) to reach the mirror surface. Continuing for one **more** identical step $t^*\mathbf{n}$ past the plane lands directly on the reflection $P_{\text{refl}}$ at parameter $t = 2t^*$:
-
-$$
-P_{\text{proj}} = P + t^*\mathbf{n}, \qquad P_{\text{refl}} = P + 2t^*\mathbf{n}
-$$
+To project and reflect a point $P$ across a plane $\Pi$, three concepts work together sequentially:
+1. **Normal Direction:** The shortest path from $P$ to $\Pi$ moves along the line $L$ through $P$ in the direction of the plane's normal vector $\mathbf{n}$.
+2. **Intersection ($P_{\text{proj}}$):** The orthogonal projection is the exact point where this normal line $L$ intersects the plane $\Pi$ at parameter $t = t^*$.
+3. **Signed Distance Step ($P_{\text{refl}}$):** Stepping by $t^*\mathbf{n}$ carries $P$ across the perpendicular distance $d = |t^*|\|\mathbf{n}\|$ onto the plane. Stepping by the exact same displacement $t^*\mathbf{n}$ a second time ($t = 2t^*$) lands on the reflection $P_{\text{refl}}$ on the opposite side.
 
 ---
 
-### Step 1: Construct the Normal Line $L$ Through $P$
+### 1. Construct the Line Through $P$ Along the Normal Direction
 
 From the plane equation $1x + 1y + 1z = 3$, read off the normal vector:
 
@@ -32,7 +27,7 @@ $$
 \end{pmatrix}
 $$
 
-Construct the line $L$ passing through $P = (2, 1, 3)$ parallel to $\mathbf{n}$:
+Write the parametric equation of the line $L$ passing through $P = (2, 1, 3)$ with direction vector $\mathbf{n}$:
 
 $$
 L : (x, y, z) = (2, 1, 3) + t(1, 1, 1) \implies \begin{cases}
@@ -44,9 +39,9 @@ $$
 
 ---
 
-### Step 2: Intersect $L$ with the Plane $\Pi$ to Find $P_{\text{proj}}$
+### 2. Find the Orthogonal Projection $P_{\text{proj}}$ via Intersection
 
-Substitute the parametric coordinates of $L$ into the plane equation $x + y + z = 3$ to find the parameter $t^*$ where the line pierces the plane:
+Substitute the parametric coordinates of $L$ into the plane equation $x + y + z = 3$ to find the intersection parameter $t^*$:
 
 $$
 \begin{aligned}
@@ -57,9 +52,7 @@ t^* &= -1
 \end{aligned}
 $$
 
-*(Note: The parameter $t^* = -1$ tells us that $P$ lies a perpendicular distance $d = |t^*|\|\mathbf{n}\| = |-1|\sqrt{1^2 + 1^2 + 1^2} = \sqrt{3}$ away from the plane, on the side opposite to $+\mathbf{n}$.)*
-
-Substitute $t^* = -1$ back into the parametric equations of $L$ to obtain the **orthogonal projection** $P_{\text{proj}}$:
+Substitute $t^* = -1$ back into the equations of $L$ to obtain the **orthogonal projection** $P_{\text{proj}}$:
 
 $$
 \begin{aligned}
@@ -69,11 +62,13 @@ P_{\text{proj}} &= (2, 1, 3) + (-1)(1, 1, 1) \\
 \end{aligned}
 $$
 
+*(Here, the perpendicular distance from $P$ to the plane is $d = \|\overrightarrow{PP_{\text{proj}}}\| = \|-\mathbf{n}\| = \sqrt{1^2 + 1^2 + 1^2} = \sqrt{3}$.)*
+
 ---
 
-### Step 3: Double the Normal Step ($t = 2t^*$) to Find $P_{\text{refl}}$
+### 3. Find the Reflection $P_{\text{refl}}$ by Doubling the Normal Step
 
-Because $P_{\text{proj}}$ is the mirror point halfway between $P$ and its reflection $P_{\text{refl}}$, stepping from $P$ by $2t^* = 2(-1) = -2$ along $\mathbf{n}$ carries the point to the opposite side of the plane at the exact same distance $d = \sqrt{3}$:
+Because $P_{\text{proj}}$ is the midpoint between $P$ and its mirror image $P_{\text{refl}}$, doubling the step along the normal direction ($t = 2t^* = -2$) gives $P_{\text{refl}}$:
 
 $$
 \begin{aligned}
@@ -84,29 +79,29 @@ P_{\text{refl}} &= P + 2t^*\mathbf{n} \\
 \end{aligned}
 $$
 
-*(Equivalently, using the midpoint relation $P_{\text{proj}} = \frac{1}{2}(P + P_{\text{refl}})$ gives $P_{\text{refl}} = 2P_{\text{proj}} - P = 2(1, 0, 2) - (2, 1, 3) = (0, -1, 1)$.)*
+*(Equivalently, from $P_{\text{proj}} = \frac{1}{2}(P + P_{\text{refl}})$, we obtain $P_{\text{refl}} = 2P_{\text{proj}} - P = 2(1, 0, 2) - (2, 1, 3) = (0, -1, 1)$.)*
 
 ---
 
 ## Verification
 
-1. **Check That the Midpoint $M$ of $\overline{PP_{\text{refl}}}$ Lies on the Plane (and Equals $P_{\text{proj}}$):**
-   Compute the midpoint $M$ of the segment joining $P = (2, 1, 3)$ and $P_{\text{refl}} = (0, -1, 1)$:
+1. **Check That the Midpoint Lies on the Plane:**
+   Compute the midpoint $M$ of the line segment joining $P = (2, 1, 3)$ and $P_{\text{refl}} = (0, -1, 1)$:
 
 $$
-M = \left(\frac{2 + 0}{2}, \, \frac{1 + (-1)}{2}, \, \frac{3 + 1}{2}\right) = (1, 0, 2) = P_{\text{proj}}
+M = \left(\frac{2 + 0}{2}, \, \frac{1 + (-1)}{2}, \, \frac{3 + 1}{2}\right) = (1, 0, 2)
 $$
 
-   Substitute $M = (1, 0, 2)$ into the plane equation $x + y + z = 3$:
+   Notice that $M = P_{\text{proj}}$. Substituting $M = (1, 0, 2)$ into the plane equation $x + y + z = 3$ gives:
 
 $$
 1 + 0 + 2 = 3 \implies 3 = 3
 $$
 
-   The midpoint lies on the plane and coincides identically with $P_{\text{proj}}$.
+   The midpoint satisfies the plane equation and therefore lies directly on the plane.
 
-2. **Check Perpendicularity and Equal Distance ($d(P, \Pi) = d(P_{\text{refl}}, \Pi)$):**
-   - **Perpendicularity:** The vector connecting $P_{\text{refl}}$ to $P$ is:
+2. **Check Perpendicularity and Equal Distance to the Plane:**
+   - **Perpendicularity:** The vector from $P_{\text{refl}}$ to $P$ is parallel to $\mathbf{n}$:
 
 $$
 \overrightarrow{P_{\text{refl}}P} = P - P_{\text{refl}} = \begin{pmatrix}
@@ -122,15 +117,11 @@ $$
 = 2\mathbf{n}
 $$
 
-     Since $\overrightarrow{P_{\text{refl}}P}$ is a scalar multiple of $\mathbf{n}$, the segment joining $P$ and $P_{\text{refl}}$ is strictly perpendicular to the plane.
-   - **Equal Distance via the Point-to-Plane Formula:**
+   - **Equal Distance:** Using the point-to-plane distance formula $d = \frac{|x_0 + y_0 + z_0 - 3|}{\sqrt{1^2 + 1^2 + 1^2}}$:
 
 $$
-d(P, \Pi) = \frac{|2 + 1 + 3 - 3|}{\sqrt{1^2 + 1^2 + 1^2}} = \frac{3}{\sqrt{3}} = \sqrt{3}
+d(P, \Pi) = \frac{|2 + 1 + 3 - 3|}{\sqrt{3}} = \frac{3}{\sqrt{3}} = \sqrt{3}, \qquad
+d(P_{\text{refl}}, \Pi) = \frac{|0 + (-1) + 1 - 3|}{\sqrt{3}} = \frac{|-3|}{\sqrt{3}} = \sqrt{3}
 $$
 
-$$
-d(P_{\text{refl}}, \Pi) = \frac{|0 + (-1) + 1 - 3|}{\sqrt{1^2 + 1^2 + 1^2}} = \frac{|-3|}{\sqrt{3}} = \sqrt{3}
-$$
-
-   Both points sit at the exact same perpendicular distance $\sqrt{3}$ on opposite sides of the plane, confirming both $P_{\text{proj}} = (1, 0, 2)$ and $P_{\text{refl}} = (0, -1, 1)$.
+   Both points lie at the exact same distance $\sqrt{3}$ on opposite sides of the plane along the normal direction, confirming $P_{\text{proj}} = (1, 0, 2)$ and $P_{\text{refl}} = (0, -1, 1)$.
