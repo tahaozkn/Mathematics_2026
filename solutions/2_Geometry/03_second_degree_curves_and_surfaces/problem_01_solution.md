@@ -11,6 +11,15 @@ Recognize the curves
 
 For each one, identify the most important features and make a sketch. Explain which parts of the equation let you recognize the type of curve.
 
+## Hints
+
+- **Inspect Powers and Signs:** Check whether both $x$ and $y$ are squared (circle, ellipse, hyperbola) or if only one variable is squared while the other is linear (parabola).
+- **Compare Coefficients and Connecting Signs:**
+  - Equal positive coefficients with a $+$ sign $\implies$ **Circle** ($x^2 + y^2 = r^2$).
+  - Unequal positive coefficients with a $+$ sign $\implies$ **Ellipse** ($\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$).
+  - Opposite signs ($+$ and $-$) between squared terms $\implies$ **Hyperbola** ($\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$).
+- **Find Key Anchor Points Before Sketching:** Always mark the center/vertex and the axis intercepts first. For the hyperbola, draw the central guide rectangle $[-a, a] \times [-b, b]$ and its diagonals (the asymptotes) before drawing the branches.
+
 ## Solution
 
 ### Core Geometric Idea: Building the Dictionary of Canonical Equations
@@ -25,17 +34,19 @@ Analytic geometry translates algebraic structures directly into geometric shapes
 
 ### 1. Circle: $x^2 + y^2 = 9$
 
-- **Equation Recognition:** Both $x$ and $y$ are squared and summed with identical positive coefficients ($+1$), matching $x^2 + y^2 = r^2$.
-- **Key Features:**
-  - **Center:** $(0, 0)$
+- **How to Recognize It:** Both $x$ and $y$ are squared and summed with identical positive coefficients ($+1$), matching $x^2 + y^2 = r^2$.
+- **Most Important Features:**
+  - **Center:** $(0, 0)$ (no linear shift terms)
   - **Radius:** $r = \sqrt{9} = 3$
   - **Intercepts:** $(\pm 3, 0)$ and $(0, \pm 3)$
 
 ```text
-         y
-         ^
-       3 +---*---+
-      /  |       |  \
- -3 *----+---O---+----* 3  --> x
-      \  | (0,0) |  /
-      -3 +---*---+
+               y
+               ^
+           (0,3) *
+           .-' | '-.
+         .'    |    '.
+  (-3,0)*------+------*(3,0) ---> x
+         '.  (0,0)  .'
+           '-. | .-'
+          (0,-3) *
